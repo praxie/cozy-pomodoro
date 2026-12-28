@@ -33,7 +33,7 @@
 1. Download [**CozyPomodoroSetup.exe**](https://github.com/praxie/cozy-pomodoro/releases/latest/download/CozyPomodoroSetup.exe) from the [latest release](https://github.com/praxie/cozy-pomodoro/releases/latest).
 2. Run the installer (no administrator permissions needed).
    - If Windows shows *"Windows protected your PC"*, click **More info** → **Run anyway** (normal for small indie apps without a paid signing certificate).
-3. From then on the app tells you when there is a new version and installs it if you say yes. Version 1.0.0 can't do this yet: if you have it, download the installer again.
+3. From then on the app tells you when there is a new version and installs it if you say yes. Versions 1.0.0 and 1.1.0 can't do this yet: if you have one of them, download the installer again.
 
 ### iPhone & Android (Offline PWA)
 Open [**https://praxie.github.io/cozy-pomodoro/**](https://praxie.github.io/cozy-pomodoro/):

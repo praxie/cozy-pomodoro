@@ -1,6 +1,8 @@
 # Creates the key that signs the updates and saves it in the GitHub secrets. Run it once, in your own terminal.
 # It needs Node and the GitHub CLI (gh), signed in. It never shows the key on screen.
 $ErrorActionPreference = 'Stop'
+# With a UTF-8 console, PowerShell 5 would add an invisible mark (BOM) before each secret.
+[Console]::InputEncoding = New-Object Text.UTF8Encoding $false
 Set-Location (Split-Path $PSScriptRoot)
 $folder = Join-Path $HOME '.cozy-pomodoro'
 $key = Join-Path $folder 'signing.key'

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "New release tag, higher than the last one (e.g. v1.0.1)"
+        description: "New release tag, higher than the last one (e.g. v1.1.1)"
         required: true
       notes:
         description: "What is new (shown in the app, may be empty)"
@@ -40,7 +40,7 @@ jobs:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The tag must look like v1.0.1"; exit 1; }
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The tag must look like v1.1.1"; exit 1; }
           for name in UPDATE_PUBKEY SIGNING_KEY SIGNING_PASSWORD; do
             [ -n "${!name}" ] || { echo "::error::Missing secret $name. Run tools/setup-signing.ps1 once (docs/RELEASING.md)"; exit 1; }
           done
@@ -66,6 +66,12 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.SIGNING_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
+          # A secret saved from PowerShell may start with an invisible mark (BOM), and then the key cannot be read.
+          for name in UPDATE_PUBKEY TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD; do
+            value=${!name}; value=${value#$'\xEF\xBB\xBF'}
+            echo "::add-mask::$value"
+            export "$name=$value"
+          done
           node tools/release.mjs config "$VERSION"
           npx tauri build --bundles nsis --config release/config.json
           node tools/release.mjs manifest "$VERSION"

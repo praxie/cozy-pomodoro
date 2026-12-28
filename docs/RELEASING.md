@@ -13,9 +13,9 @@ It creates the key in `~\.cozy-pomodoro` and saves the repository secrets `UPDAT
 ## Every version
 
 1. Merge the changes into `main`.
-2. On GitHub: *Actions* > *Release Windows App* > *Run workflow*, with a new tag such as `v1.0.1` and a line about what is new.
+2. On GitHub: *Actions* > *Release Windows App* > *Run workflow*, with a new tag such as `v1.1.1`, higher than the last one and a line about what is new.
 
-It runs the tests, builds, signs and publishes the release. Installed apps look for new versions a few seconds after opening and every 6 hours, and show a "New version" button. Version 1.0.0 was published before this existed, so whoever has it must download the next one by hand.
+It runs the tests, builds, signs and publishes the release. Installed apps look for new versions a few seconds after opening and every 6 hours, and show a "New version" button. Versions 1.0.0 and 1.1.0 were published before this existed, so whoever has them must download the next one by hand.
 
 ## Rules
 
