@@ -20,7 +20,7 @@
 <svelte:window onstorage={() => (shown = localStorage.getItem("scene"))} oncontextmenu={() => invoke("native_menu")} />
 
 <div class="mini skin" data-tauri-drag-region style={skin(scene, look.night)}>
-  <div class="face"><Scene {scene} night={look.night} lively={timer.status === "running" && !look.calm} crop /></div>
+  <div class="face"><Scene {scene} night={look.night} still={look.calm} lively={timer.status === "running" && !look.calm} crop /></div>
   <div class="text" data-tauri-drag-region>
     <strong data-tauri-drag-region>
       {timer.status === "finished" ? `+${clock(timer.overtime)}` : clock(timer.remaining)}

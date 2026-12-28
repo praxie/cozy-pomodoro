@@ -1,6 +1,11 @@
 /** Reactive theme packs with IndexedDB storage and cross-window sync. */
+import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { extractPaletteFromImage } from "./palette";
-import { readThemePack, serializeThemePack, type Scene, type ThemePack } from "./theme-pack";
+import { dropPack, readPacks } from "./theme-db";
+import {
+  cleanPack, IMAGE_TYPES, MAX_ALL, MAX_IMAGE_BYTES, packSize, readThemePack, serializeThemePack, type Scene, type ThemePack,
+} from "./theme-pack";
 import type { Mode } from "./timer.svelte";
 
 const base = (file: string) => `${import.meta.env.BASE_URL}scenes/${file}`;
@@ -88,53 +93,37 @@ export const brisaPack: ThemePack = {
 const builtInPacks: ThemePack[] = [builtInPack, brisaPack];
 
 const ACTIVE_KEY = "cozy-pomodoro-active-theme";
-const DB_NAME = "cozy-pomodoro-themes";
-const STORE = "packs";
-const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
 let customPacks = $state<ThemePack[]>([]);
 let activeId = $state<string>(typeof localStorage !== "undefined" ? localStorage.getItem(ACTIVE_KEY) ?? builtInPack.id : builtInPack.id);
 
-const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(DB_NAME) : null;
+const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("cozy-pomodoro-themes") : null;
 
-function openThemeDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
-    req.onupgradeneeded = () => { req.result.createObjectStore(STORE, { keyPath: "id" }); };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
+const putCustom = (pack: ThemePack) => invoke("save_pack", { id: pack.id, pack: JSON.stringify(pack) });
+const removeCustom = (id: string) => invoke("delete_pack", { id });
+
+/** The first versions with packs kept them in the web view, out of the reach of the daily copy. */
+async function moveOldPacks() {
+  if (!("__TAURI_INTERNALS__" in window)) return;
+  for (const old of await readPacks()) {
+    await putCustom(cleanPack(old, true));
+    await dropPack((old as ThemePack).id);
+  }
 }
 
 async function readAllCustom(): Promise<ThemePack[]> {
-  if (typeof indexedDB === "undefined") return [];
-  const db = await openThemeDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readonly");
-    const req = tx.objectStore(STORE).getAll() as IDBRequest<ThemePack[]>;
-    tx.oncomplete = () => resolve(req.result ?? []);
-    tx.onerror = tx.onabort = () => reject(tx.error);
-  });
-}
-
-async function putCustom(pack: ThemePack): Promise<void> {
-  const db = await openThemeDb();
-  await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).put($state.snapshot(pack));
-    tx.oncomplete = () => resolve();
-    tx.onerror = tx.onabort = () => reject(tx.error);
-  });
-}
-
-async function removeCustom(id: string): Promise<void> {
-  const db = await openThemeDb();
-  await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = tx.onabort = () => reject(tx.error);
-  });
+  await moveOldPacks().catch((e) => console.error("old packs", e));
+  const packs: ThemePack[] = [];
+  for (const text of await invoke<string[]>("packs")) {
+    try {
+      const raw = JSON.parse(text) as ThemePack;
+      const pack = cleanPack(raw, true);
+      // Imported before ids were checked, for instance with the id of a built-in pack.
+      if (raw.id !== pack.id) { await putCustom(pack); await removeCustom(raw.id); }
+      if (!packs.some((p) => p.id === pack.id)) packs.push(pack);
+    } catch (e) { console.error("pack", e); }
+  }
+  return packs;
 }
 
 function broadcast() {
@@ -144,6 +133,8 @@ function broadcast() {
 if (channel) {
   channel.onmessage = () => { void loadThemes(); };
 }
+// A restored backup may bring other packs.
+void listen("packs", () => { void loadThemes(); });
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (e) => {
     if (e.key === ACTIVE_KEY && e.newValue) activeId = e.newValue;
@@ -185,6 +176,8 @@ export async function saveCustomTheme(pack: ThemePack): Promise<ThemePack> {
     name: pack.name.trim() || "My theme",
     scenes: pack.scenes.map((s) => ({ ...s, night: { ...s.night }, custom: true })),
   };
+  const others = customPacks.filter((p) => p.id !== clean.id).reduce((sum, p) => sum + packSize(p), 0);
+  if (others + packSize(clean) > MAX_ALL) throw "full";
   await putCustom(clean);
   const idx = customPacks.findIndex((p) => p.id === clean.id);
   if (idx >= 0) customPacks[idx] = clean;
@@ -213,14 +206,24 @@ export async function deleteCustomTheme(id: string) {
   else broadcast();
 }
 
+/** Rejects when the browser cannot show it. */
+async function mustBeImage(src: string) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+}
+
+/** Throws "big" or "image" when the file cannot be used. */
 export async function fileToScene(file: File, mode: Mode): Promise<Scene> {
-  if (file.size > MAX_IMAGE_BYTES) throw new Error("Image is larger than 8 MB.");
+  if (!IMAGE_TYPES.includes(file.type) || !file.size) throw "image";
+  if (file.size > MAX_IMAGE_BYTES) throw "big";
   const src = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(file);
   });
+  await mustBeImage(src).catch(() => { throw "image"; });
   const palette = await extractPaletteFromImage(src).catch(() => ({
     tint: "#f8eee3", accent: "#8a5a34", night: { tint: "#2c231f", accent: "#e6b98c" },
   }));
@@ -239,7 +242,8 @@ export async function fileToScene(file: File, mode: Mode): Promise<Scene> {
 
 export async function importThemePack(text: string): Promise<ThemePack> {
   const pack = readThemePack(text);
-  // Avoid clobbering an existing pack with the same ID.
+  for (const s of pack.scenes) await mustBeImage(s.src).catch(() => { throw "other"; });
+  // Never replaces a pack that is already here.
   if (customPacks.some((p) => p.id === pack.id)) pack.id = `pack-${Date.now()}`;
   await saveCustomTheme(pack);
   selectTheme(pack.id);

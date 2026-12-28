@@ -62,7 +62,7 @@
       <button class="main" onclick={() => change("restore_copy", { copy: picked }, "Everything is back.")}>Restore</button>
     </div>
   {:else}
-    <p>New phone? Bring back your notes, history and profiles. Copies from the Windows app don't work here.</p>
+    <p>New phone? Bring back your notes, history, profiles and scene packs. Copies from the Windows app don't work here.</p>
     <div class="buttons">
       <label class="pick">Choose a copy<input type="file" accept=".json,application/json" onchange={(e) => open(e.currentTarget)} /></label>
       {#if undo}<button onclick={() => change("undo_restore", {}, "Back to how it was before.")}>Undo</button>{/if}

@@ -90,6 +90,7 @@ impl Store {
                  started INTEGER NOT NULL, ended INTEGER NOT NULL,
                  planned_secs INTEGER NOT NULL, completed INTEGER NOT NULL);
              CREATE TABLE IF NOT EXISTS notes (day TEXT PRIMARY KEY, text TEXT NOT NULL, modified INTEGER NOT NULL);
+             CREATE TABLE IF NOT EXISTS packs (id TEXT PRIMARY KEY, pack TEXT NOT NULL, added INTEGER NOT NULL, modified INTEGER NOT NULL);
              CREATE INDEX IF NOT EXISTS sessions_by_day ON sessions (day);
              COMMIT;",
         )?;

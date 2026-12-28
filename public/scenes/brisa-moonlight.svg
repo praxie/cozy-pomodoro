@@ -33,9 +33,9 @@
   <ellipse cx="270" cy="396" rx="184" ry="56" fill="#7c82bf" stroke="#3c406e" stroke-width="6"/>
   <!-- Brisa sleeping peacefully -->
   <g class="breathe" stroke="#3c406e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="264" cy="364" rx="116" ry="48" fill="#fff8ee"/>
+    <ellipse cx="264" cy="364" rx="116" ry="48" fill="#3f8583"/>
     <circle cx="222" cy="340" r="38" fill="#fff1e3"/>
-    <path d="M186 332 C198 306, 244 304, 258 328 C244 322, 230 330, 216 322 C202 330, 194 326, 186 332 Z" fill="#c9dcd2"/>
+    <path d="M186 332 C198 306, 244 304, 258 328 C244 322, 230 330, 216 322 C202 330, 194 326, 186 332 Z" fill="#c9683c"/>
     <path d="M204 344 Q212 350 220 344" fill="none" stroke="#3c406e" stroke-width="4"/>
     <path d="M228 344 Q236 350 244 344" fill="none" stroke="#3c406e" stroke-width="4"/>
     <!-- Golden wisp sleeping curled up beside her -->

@@ -86,7 +86,7 @@
         <button class="soft main" disabled={busy} bind:this={yes} onclick={restore}>Restore</button>
       </div>
     {:else}
-      <p>New PC? Bring back your notes, history, profiles and settings.</p>
+      <p>New PC? Bring back your notes, history, profiles, scene packs and settings.</p>
       <div class="buttons">
         <button class="soft" disabled={busy} onclick={pick}>Choose a copy</button>
         {#if view.undo}<button class="soft" disabled={busy} onclick={undo}>Undo last restore</button>{/if}

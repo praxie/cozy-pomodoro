@@ -5,7 +5,7 @@ use chrono::{NaiveDate, Utc};
 use rusqlite::{Connection, Result};
 use serde::Serialize;
 use std::{fs, io, path::{Path, PathBuf}, sync::{atomic::{AtomicBool, Ordering}, Mutex, MutexGuard}, time::Duration};
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_dialog::DialogExt;
 
 const NAME: &str = "Cozy Pomodoro";
@@ -52,13 +52,15 @@ impl Store {
     fn number(&self, key: &str) -> Option<i64> { self.get(key).ok()??.parse().ok() }
     fn copy_folder(&self) -> Option<PathBuf> { self.get("copy-folder").ok()?.map(PathBuf::from) }
 
-    /// Changes whenever a note or the history does. None if there is nothing to keep yet.
+    /// Changes whenever a note, the history or a scene pack does. None if there is nothing to keep yet.
     fn contents(&self) -> Result<Option<String>> {
         self.db.query_row(
-            "SELECT n, m, s FROM (SELECT COUNT(*) n, COALESCE(MAX(modified), 0) m FROM notes), (SELECT COUNT(*) s FROM sessions)",
+            "SELECT n, m, s, p, c FROM (SELECT COUNT(*) n, COALESCE(MAX(modified), 0) m FROM notes), (SELECT COUNT(*) s FROM sessions),
+                 (SELECT COUNT(*) p, COALESCE(MAX(modified), 0) c FROM packs)",
             [], |r| {
                 let (notes, modified, sessions): (i64, i64, i64) = (r.get(0)?, r.get(1)?, r.get(2)?);
-                Ok((notes + sessions > 0).then(|| format!("{notes} {modified} {sessions}")))
+                let (packs, changed): (i64, i64) = (r.get(3)?, r.get(4)?);
+                Ok((notes + sessions + packs > 0).then(|| format!("{notes} {modified} {sessions} {packs} {changed}")))
             },
         )
     }
@@ -71,7 +73,7 @@ impl Store {
         )
     }
 
-    /// Replaces notes, history, profiles and choices with those of a checked copy, all or nothing.
+    /// Replaces notes, history, profiles, scene packs and choices with those of a checked copy, all or nothing.
     /// What belongs to this PC stays: window places, the block in progress and the folder for copies.
     fn bring_back(&mut self, from: &Path) -> Result<()> {
         self.db.execute("ATTACH ?1 AS copy", [from.to_string_lossy()])?;
@@ -88,6 +90,13 @@ impl Store {
                  DELETE FROM main.settings WHERE key IN ('prefs', 'profile');
                  INSERT INTO main.settings (key, value) SELECT key, value FROM copy.settings WHERE key IN ('prefs', 'profile');",
             )?;
+            // A copy from before there were packs leaves them as they are.
+            if has_packs(&tx, "copy")? {
+                tx.execute_batch(
+                    "DELETE FROM main.packs;
+                     INSERT INTO main.packs (id, pack, added, modified) SELECT id, pack, added, modified FROM copy.packs;",
+                )?;
+            }
             tx.commit()
         });
         let detached = self.db.execute("DETACH copy", []);
@@ -127,6 +136,10 @@ fn due(last: Option<i64>, now: i64, changed: bool) -> bool {
     last.is_none_or(|last| day(last) != day(now) || (changed && now - last >= REFRESH_SECS))
 }
 
+fn has_packs(db: &Connection, schema: &str) -> Result<bool> {
+    db.query_row(&format!("SELECT COUNT(*) FROM {schema}.sqlite_master WHERE type = 'table' AND name = 'packs'"), [], |r| r.get(0))
+}
+
 /// Copies the picked file next to our data and checks it there. The original is never opened for writing.
 fn check(file: &Path, staged: &Path) -> Answer<Summary> {
     if fs::metadata(file).map_err(text)?.len() > TOO_BIG { return Err("other".into()); }
@@ -142,7 +155,11 @@ fn check(file: &Path, staged: &Path) -> Answer<Summary> {
     let format: i64 = db.query_row("PRAGMA user_version", [], |r| r.get(0)).map_err(other)?;
     if format > FORMAT { return Err("newer".into()); }
     // Brings a copy from an older version up to date.
-    Store::prepare(db).and_then(|s| s.summary_of_all()).map_err(other)
+    let packs = has_packs(&db, "main").map_err(other)?;
+    let store = Store::prepare(db).map_err(other)?;
+    // No packs at all is not the same as a copy that knows nothing of them.
+    if !packs { store.db.execute_batch("DROP TABLE packs").map_err(other)?; }
+    store.summary_of_all().map_err(other)
 }
 
 fn data(app: &AppHandle) -> State<'_, Data> { app.state() }
@@ -218,6 +235,7 @@ fn restore(app: &AppHandle, undo: bool) -> Answer<()> {
     let _ = fs::remove_file(&staged);
     result.map_err(text)?;
     desktop::apply_prefs(app);
+    let _ = app.emit("packs", ());
     Ok(())
 }
 
@@ -370,6 +388,38 @@ mod tests {
         check(&f.0.join("before.db"), &staged).unwrap();
         new.bring_back(&staged).unwrap();
         assert_eq!((notes(&new), new.active().unwrap().name), (vec!["written here before".to_string()], "Study".to_string()));
+    }
+
+    #[test]
+    fn scene_packs_travel_too() {
+        let f = Folder::new("packs");
+        let staged = f.0.join("staged.db");
+        let old = Store::open(&f.0.join("old.db"));
+        assert_eq!(old.contents().unwrap(), None);
+        old.save_pack("b", "first", 1).unwrap();
+        old.save_pack("a", "second", 2).unwrap();
+        let before = old.contents().unwrap();
+        assert!(before.is_some());
+        old.save_pack("b", "changed", 3).unwrap();
+        assert_ne!(old.contents().unwrap(), before, "a changed pack is copied again");
+        assert_eq!(old.packs().unwrap(), ["changed", "second"], "the order stays");
+
+        let mut new = Store::open(&f.0.join("new.db"));
+        new.save_pack("c", "mine", 1).unwrap();
+        check(&f.0.join("old.db"), &staged).unwrap();
+        new.bring_back(&staged).unwrap();
+        assert_eq!(new.packs().unwrap(), ["changed", "second"]);
+
+        // From a version without packs: the ones here stay.
+        old.db.execute_batch("DROP TABLE packs").unwrap();
+        check(&f.0.join("old.db"), &staged).unwrap();
+        new.bring_back(&staged).unwrap();
+        assert_eq!(new.packs().unwrap(), ["changed", "second"]);
+
+        // Someone who deleted all of theirs.
+        check(&{ let empty = f.0.join("empty.db"); drop(Store::open(&empty)); empty }, &staged).unwrap();
+        new.bring_back(&staged).unwrap();
+        assert!(new.packs().unwrap().is_empty());
     }
 
     #[test]
