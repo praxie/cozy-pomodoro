@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7e3c6"/>
+      <stop offset="100%" stop-color="#e8c39b"/>
+    </linearGradient>
+    <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffcf6e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffcf6e" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .flame { animation: flame 1.8s ease-in-out infinite; transform-origin: 386px 350px; }
+      .ember { animation: ember 3.2s ease-in-out infinite; }
+      .breathe { animation: breathe 4.6s ease-in-out infinite; transform-origin: 190px 350px; }
+      @keyframes flame { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.1); } }
+      @keyframes ember { 0% { opacity: 0; transform: translateY(8px); } 45% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-28px); } }
+      @keyframes breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.03); } }
+      @media (prefers-reduced-motion: reduce) { .flame,.ember,.breathe { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#dusk)"/>
+  <!-- Ground -->
+  <ellipse cx="270" cy="436" rx="340" ry="120" fill="#c2956b"/>
+  <!-- Campfire glow -->
+  <circle cx="386" cy="328" r="142" fill="url(#fireGlow)"/>
+  <!-- Campfire -->
+  <g stroke="#6b4423" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M338 368 L432 348 M342 348 L430 368" stroke="#7d4f2a" stroke-width="12"/>
+    <path class="flame" d="M386 266 C414 298, 418 336, 386 352 C354 336, 358 298, 386 266 Z" fill="#ff9d3b"/>
+    <path class="flame" d="M386 296 C400 314, 402 338, 386 348 C370 338, 372 314, 386 296 Z" fill="#ffe680" stroke="none"/>
+  </g>
+  <!-- Rising embers -->
+  <g class="ember" fill="#ffe07a">
+    <circle cx="372" cy="254" r="3.5"/>
+    <circle cx="404" cy="242" r="4"/>
+    <circle cx="388" cy="222" r="3"/>
+  </g>
+  <!-- Brisa curled up asleep wrapped in her cloak -->
+  <g class="breathe" stroke="#5e3e26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="192" cy="364" rx="112" ry="52" fill="#fff6e6"/>
+    <circle cx="152" cy="336" r="40" fill="#fff1e3"/>
+    <path d="M114 328 C126 300, 174 296, 190 322 C176 318, 160 324, 146 316 C132 324, 122 322, 114 328 Z" fill="#c9dcd2"/>
+    <path d="M134 342 Q142 348 150 342" fill="none" stroke="#5e3e26" stroke-width="4"/>
+    <path d="M158 342 Q166 348 174 342" fill="none" stroke="#5e3e26" stroke-width="4"/>
+    <!-- Hat pulled down cozily -->
+    <ellipse cx="136" cy="304" rx="56" ry="14" fill="#6b5191" transform="rotate(-18 136 304)"/>
+    <path d="M98 308 C100 274, 116 248, 148 232 C146 258, 162 276, 172 292 Z" fill="#7c60a6"/>
+  </g>
+</svg>

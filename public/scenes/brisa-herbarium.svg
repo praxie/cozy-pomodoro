@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ebf5ee"/>
+      <stop offset="100%" stop-color="#d4e8da"/>
+    </linearGradient>
+    <style>
+      .sway { animation: sway 4.8s ease-in-out infinite; transform-origin: 120px 30px; }
+      .wisp { animation: wisp 3.8s ease-in-out infinite; }
+      .shimmer { animation: shimmer 2.8s ease-in-out infinite; }
+      @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+      @keyframes wisp { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+      @keyframes shimmer { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .sway,.wisp,.shimmer { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#wall)"/>
+  <!-- Greenhouse arched window -->
+  <path d="M84 318 V124 A186 96 0 0 1 456 124 V318 Z" fill="#d9f0ec" stroke="#4d705c" stroke-width="8"/>
+  <line x1="270" y1="28" x2="270" y2="318" stroke="#4d705c" stroke-width="6"/>
+  <line x1="84" y1="184" x2="456" y2="184" stroke="#4d705c" stroke-width="6"/>
+  <!-- Hanging dried herbs -->
+  <g class="sway" stroke="#4d705c" stroke-width="4" stroke-linecap="round">
+    <line x1="140" y1="48" x2="140" y2="100"/>
+    <path d="M140 100 L122 140 M140 100 L140 146 M140 100 L158 138" stroke="#5d8c68" stroke-width="5"/>
+    <circle cx="122" cy="142" r="5" fill="#d9a6d1" stroke="none"/>
+    <circle cx="140" cy="148" r="5" fill="#f2d06b" stroke="none"/>
+    <circle cx="158" cy="140" r="5" fill="#d9a6d1" stroke="none"/>
+  </g>
+  <!-- Brisa writing herbal notes -->
+  <g stroke="#3e574a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M180 356 C186 286, 218 264, 270 264 C322 264, 354 286, 360 356 Z" fill="#fff8ee"/>
+    <circle cx="270" cy="286" r="7" fill="#f2c464"/>
+    <path d="M210 214 C204 264, 218 282, 232 286 L308 286 C322 282, 336 264, 330 214 Z" fill="#c9dcd2"/>
+    <ellipse cx="270" cy="222" rx="46" ry="40" fill="#fff1e3"/>
+    <path d="M224 208 C240 184, 300 184, 316 208 C302 200, 286 210, 270 200 C254 210, 238 200, 224 208 Z" fill="#c9dcd2"/>
+    <path d="M246 226 Q254 232 262 226" fill="none" stroke="#3e574a" stroke-width="4"/>
+    <path d="M278 226 Q286 232 294 226" fill="none" stroke="#3e574a" stroke-width="4"/>
+    <ellipse cx="270" cy="186" rx="84" ry="20" fill="#4f6e5d"/>
+    <path d="M220 184 C228 140, 252 104, 298 88 C292 122, 308 150, 320 184 Z" fill="#5d826e"/>
+    <path d="M222 178 Q270 190 318 178" fill="none" stroke="#f2c464" stroke-width="8"/>
+  </g>
+  <!-- Wooden desk -->
+  <rect x="0" y="348" width="540" height="132" fill="#b8936e"/>
+  <line x1="0" y1="348" x2="540" y2="348" stroke="#524133" stroke-width="6"/>
+  <!-- Potion bottles -->
+  <g transform="translate(64 294)" stroke="#3e574a" stroke-width="4">
+    <rect x="14" y="6" width="16" height="14" rx="3" fill="#e8c39e"/>
+    <circle cx="22" cy="42" r="22" fill="#c7e8dc"/>
+    <path class="shimmer" d="M6 46 A18 18 0 0 0 38 46 Z" fill="#7ac7a4" stroke="none"/>
+    <rect x="58" y="16" width="14" height="12" rx="3" fill="#e8c39e"/>
+    <rect x="50" y="28" width="30" height="36" rx="10" fill="#f5d5e6"/>
+    <rect class="shimmer" x="54" y="42" width="22" height="18" rx="6" fill="#e396bc" stroke="none"/>
+  </g>
+  <!-- Open botanical notebook -->
+  <g transform="translate(184 358)" stroke="#3e574a" stroke-width="4" stroke-linejoin="round">
+    <path d="M0 10 Q48 0 96 12 L92 66 Q44 54 -4 66 Z" fill="#fffdf6"/>
+    <path d="M96 12 Q144 0 192 10 L196 66 Q148 54 92 66 Z" fill="#fff8ec"/>
+    <path d="M34 46 Q46 24 62 34 Q48 48 34 46 Z" fill="#73a67c" stroke="none"/>
+    <line x1="112" y1="28" x2="174" y2="28" stroke="#b5cfb8" stroke-width="3"/>
+    <line x1="114" y1="42" x2="168" y2="42" stroke="#b5cfb8" stroke-width="3"/>
+  </g>
+  <!-- Tiny golden wisp familiar -->
+  <g class="wisp">
+    <circle cx="430" cy="242" r="10" fill="#fff6c7" stroke="#c9933b" stroke-width="3"/>
+    <circle cx="427" cy="241" r="1.5" fill="#5e4326"/>
+    <circle cx="433" cy="241" r="1.5" fill="#5e4326"/>
+  </g>
+</svg>

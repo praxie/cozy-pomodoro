@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdedf2"/>
+      <stop offset="100%" stop-color="#f5d5e0"/>
+    </linearGradient>
+    <style>
+      .steam { animation: steam 3s ease-in-out infinite; }
+      .steam2 { animation: steam 3s ease-in-out 1.3s infinite; }
+      .bob { animation: bob 4s ease-in-out infinite; transform-origin: 210px 280px; }
+      @keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: 0.75; } 100% { opacity: 0; transform: translateY(-18px); } }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @media (prefers-reduced-motion: reduce) { .steam,.steam2,.bob { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#bg)"/>
+  <!-- Brisa enjoying warm berry tea -->
+  <g class="bob" stroke="#6e3d52" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M124 352 C130 278, 162 256, 212 256 C262 256, 294 278, 300 352 Z" fill="#fff8ee"/>
+    <circle cx="212" cy="280" r="7" fill="#f2c464"/>
+    <path d="M150 206 C144 256, 158 274, 174 278 L250 278 C266 274, 280 256, 274 206 Z" fill="#c9dcd2"/>
+    <ellipse cx="212" cy="214" rx="48" ry="42" fill="#fff1e3"/>
+    <path d="M164 198 C182 174, 242 174, 260 198 C246 190, 228 200, 212 190 C196 200, 178 190, 164 198 Z" fill="#c9dcd2"/>
+    <!-- Happy smiling closed eyes -->
+    <path d="M186 218 Q194 210 202 218" fill="none" stroke="#6e3d52" stroke-width="4"/>
+    <path d="M222 218 Q230 210 238 218" fill="none" stroke="#6e3d52" stroke-width="4"/>
+    <ellipse cx="180" cy="226" rx="8" ry="4.5" fill="#f28ca6" stroke="none" opacity="0.65"/>
+    <ellipse cx="244" cy="226" rx="8" ry="4.5" fill="#f28ca6" stroke="none" opacity="0.65"/>
+    <path d="M206 230 Q212 236 218 230" fill="none" stroke="#6e3d52" stroke-width="3.5"/>
+    <!-- Witch hat -->
+    <ellipse cx="212" cy="176" rx="86" ry="20" fill="#7d4460"/>
+    <path d="M160 174 C168 128, 194 92, 244 74 C236 110, 254 140, 264 174 Z" fill="#915270"/>
+    <path d="M162 168 Q212 180 262 168" fill="none" stroke="#f5d08a" stroke-width="8"/>
+  </g>
+  <!-- Table -->
+  <rect x="0" y="346" width="540" height="134" fill="#d9ad8c"/>
+  <line x1="0" y1="346" x2="540" y2="346" stroke="#6e3d52" stroke-width="6"/>
+  <!-- Cute little berry teapot & cup -->
+  <g transform="translate(314 274)" stroke="#6e3d52" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="steam" d="M56 -8 C46 -28, 68 -38, 56 -58" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <path class="steam2" d="M84 -2 C74 -22, 96 -32, 84 -52" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <path d="M16 54 C-4 50, -6 30, 12 26" fill="none" stroke="#6e3d52" stroke-width="6"/>
+    <path d="M114 34 C138 34, 138 68, 112 68" fill="none" stroke="#6e3d52" stroke-width="6"/>
+    <ellipse cx="64" cy="54" rx="52" ry="40" fill="#fff7fa"/>
+    <ellipse cx="64" cy="18" rx="30" ry="10" fill="#e88aa6"/>
+    <circle cx="64" cy="8" r="7" fill="#f5cb69"/>
+  </g>
+  <!-- Cup in front of Brisa -->
+  <g transform="translate(182 326)" stroke="#6e3d52" stroke-width="4.5">
+    <path d="M54 14 C70 14, 70 40, 54 40" fill="none"/>
+    <rect x="6" y="6" width="48" height="44" rx="12" fill="#fff9f5"/>
+    <circle cx="30" cy="28" r="8" fill="#e88aa6" stroke="none"/>
+  </g>
+</svg>

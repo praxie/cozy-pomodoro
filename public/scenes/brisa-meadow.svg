@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6e8fb"/>
+      <stop offset="100%" stop-color="#f2f7ff"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d1a9"/>
+      <stop offset="100%" stop-color="#7eb083"/>
+    </linearGradient>
+    <style>
+      .petal { animation: drift 5s ease-in-out infinite; }
+      .petal2 { animation: drift 6s ease-in-out 2s infinite; }
+      .sway { animation: sway 4s ease-in-out infinite; transform-origin: 270px 420px; }
+      @keyframes drift { 0% { transform: translate(-20px, -10px) rotate(0deg); opacity: 0; } 25% { opacity: 0.9; } 100% { transform: translate(48px, 34px) rotate(35deg); opacity: 0; } }
+      @keyframes sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+      @media (prefers-reduced-motion: reduce) { .petal,.petal2,.sway { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#sky)"/>
+  <!-- Soft clouds -->
+  <g fill="#ffffff" opacity="0.88">
+    <ellipse cx="128" cy="96" rx="54" ry="22"/>
+    <ellipse cx="164" cy="88" rx="34" ry="18"/>
+    <ellipse cx="404" cy="118" rx="48" ry="20"/>
+  </g>
+  <!-- Meadow hill -->
+  <ellipse cx="270" cy="430" rx="340" ry="140" fill="url(#hill)"/>
+  <!-- Brisa resting in the flower meadow -->
+  <g stroke="#44587d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Resting witch hat on the grass beside her -->
+    <g transform="translate(332 290) rotate(12)">
+      <ellipse cx="52" cy="56" rx="56" ry="15" fill="#586ea3"/>
+      <path d="M18 54 C24 22, 42 4, 76 -4 C70 20, 82 36, 86 54 Z" fill="#6b84bd"/>
+      <path d="M20 48 Q52 58 84 48" fill="none" stroke="#f5cb69" stroke-width="7"/>
+    </g>
+    <!-- Cloak -->
+    <path d="M162 364 C168 292, 198 272, 246 272 C294 272, 324 292, 330 364 Z" fill="#fff8ee"/>
+    <circle cx="246" cy="296" r="7" fill="#f2c464"/>
+    <!-- Hair -->
+    <path d="M186 218 C180 270, 194 288, 208 292 L284 292 C298 288, 312 270, 306 218 Z" fill="#c9dcd2"/>
+    <ellipse cx="246" cy="226" rx="46" ry="42" fill="#fff1e3"/>
+    <path d="M200 212 C216 186, 276 186, 292 212 C278 202, 262 214, 246 202 C230 214, 214 202, 200 212 Z" fill="#c9dcd2"/>
+    <path d="M222 230 Q230 222 238 230" fill="none" stroke="#44587d" stroke-width="4"/>
+    <path d="M254 230 Q262 222 270 230" fill="none" stroke="#44587d" stroke-width="4"/>
+    <ellipse cx="216" cy="238" rx="7" ry="4" fill="#f29fb0" stroke="none" opacity="0.6"/>
+    <ellipse cx="276" cy="238" rx="7" ry="4" fill="#f29fb0" stroke="none" opacity="0.6"/>
+    <!-- Little blue flower tucked in hair -->
+    <circle cx="288" cy="204" r="9" fill="#7aa6f2" stroke-width="3"/>
+    <circle cx="288" cy="204" r="3.5" fill="#fff2a6" stroke="none"/>
+  </g>
+  <!-- Swaying blue & white wildflowers -->
+  <g class="sway">
+    <g fill="#7aa6f2">
+      <circle cx="74" cy="390" r="8"/><circle cx="118" cy="414" r="7"/><circle cx="168" cy="396" r="8"/>
+      <circle cx="348" cy="408" r="8"/><circle cx="412" cy="392" r="9"/><circle cx="464" cy="418" r="7"/>
+    </g>
+    <g fill="#fff8d6">
+      <circle cx="74" cy="390" r="3"/><circle cx="118" cy="414" r="2.5"/><circle cx="168" cy="396" r="3"/>
+      <circle cx="348" cy="408" r="3"/><circle cx="412" cy="392" r="3.5"/><circle cx="464" cy="418" r="2.5"/>
+    </g>
+  </g>
+  <!-- Drifting petals in the breeze -->
+  <g class="petal" fill="#9bc0ff">
+    <ellipse cx="140" cy="180" rx="7" ry="4"/>
+    <ellipse cx="360" cy="210" rx="6" ry="3.5"/>
+  </g>
+  <g class="petal2" fill="#ffffff">
+    <ellipse cx="240" cy="140" rx="6" ry="3.5"/>
+    <ellipse cx="420" cy="170" rx="7" ry="4"/>
+  </g>
+</svg>

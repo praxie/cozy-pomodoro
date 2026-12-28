@@ -47,7 +47,7 @@ Works completely offline once opened once.
 
 Make the timer yours in **Settings → Look → Scene pack**:
 
-- **Built-in "Cozy Cat" pack:** 6 original, lightweight animated SVG scenes with automatic Day & Night lighting.
+- **Built-in original packs:** **Cozy Cat** (6 animated study/rest scenes) and **Brisa** (a traveling little witch with her grimoire, herbarium, flower meadow, and campfire — 6 animated scenes), both with automatic Day & Night lighting.
 - **Add your own GIFs & images:** create a new pack and upload any **GIF, WebP, PNG, JPG, or SVG** for *Study*, *Short break*, and *Long break*.
 - **Automatic colour matching:** Day and Night palettes are extracted automatically from each image, and you can fine-tune every colour live.
 - **Shareable packs:** export your theme as a `.cozytheme.json` file and import packs from friends on both Windows and mobile.

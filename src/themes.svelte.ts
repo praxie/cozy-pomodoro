@@ -45,6 +45,48 @@ export const builtInPack: ThemePack = {
   ],
 };
 
+export const brisaPack: ThemePack = {
+  app: "cozy-pomodoro-theme",
+  format: 1,
+  id: "brisa",
+  name: "Brisa",
+  builtIn: true,
+  scenes: [
+    {
+      id: "brisa-grimoire", mode: "focus", name: "Grimoire study", src: base("brisa-grimoire.svg"),
+      tint: "#f3eafb", accent: "#714b9e",
+      night: { tint: "#261d36", accent: "#cbaef2" },
+    },
+    {
+      id: "brisa-herbarium", mode: "focus", name: "Herbarium notes", src: base("brisa-herbarium.svg"),
+      tint: "#e9f4ec", accent: "#396e4d",
+      night: { tint: "#1a2b22", accent: "#98d4ad" },
+    },
+    {
+      id: "brisa-brew", mode: "short", name: "Berry tea", src: base("brisa-brew.svg"),
+      tint: "#fbeaf0", accent: "#9e3d5e",
+      night: { tint: "#2e1d28", accent: "#f2a3be" },
+    },
+    {
+      id: "brisa-meadow", mode: "short", name: "Flower meadow", src: base("brisa-meadow.svg"),
+      tint: "#e8f1fb", accent: "#3e629c",
+      night: { tint: "#1c2638", accent: "#a3c2f5" },
+    },
+    {
+      id: "brisa-campfire", mode: "long", name: "Campfire rest", src: base("brisa-campfire.svg"),
+      tint: "#fbf0dc", accent: "#8c5918",
+      night: { tint: "#2b2217", accent: "#f0c271" },
+    },
+    {
+      id: "brisa-moonlight", mode: "long", name: "Moonlight nap", src: base("brisa-moonlight.svg"),
+      tint: "#eaeafb", accent: "#4d529c",
+      night: { tint: "#1d1f38", accent: "#b0b4f5" },
+    },
+  ],
+};
+
+const builtInPacks: ThemePack[] = [builtInPack, brisaPack];
+
 const ACTIVE_KEY = "cozy-pomodoro-active-theme";
 const DB_NAME = "cozy-pomodoro-themes";
 const STORE = "packs";
@@ -112,7 +154,7 @@ export async function loadThemes() {
   try {
     customPacks = await readAllCustom();
     const saved = localStorage.getItem(ACTIVE_KEY);
-    if (saved && (saved === builtInPack.id || customPacks.some((p) => p.id === saved))) {
+    if (saved && (builtInPacks.some((p) => p.id === saved) || customPacks.some((p) => p.id === saved))) {
       activeId = saved;
     } else {
       activeId = builtInPack.id;
@@ -123,7 +165,7 @@ export async function loadThemes() {
 }
 
 export const themes = {
-  get packs(): ThemePack[] { return [builtInPack, ...customPacks]; },
+  get packs(): ThemePack[] { return [...builtInPacks, ...customPacks]; },
   get activeId(): string { return activeId; },
   get active(): ThemePack { return this.packs.find((p) => p.id === activeId) ?? builtInPack; },
 };

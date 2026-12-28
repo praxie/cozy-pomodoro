@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7e8fa"/>
+      <stop offset="100%" stop-color="#d2d5f2"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3363"/>
+      <stop offset="100%" stop-color="#5a619e"/>
+    </linearGradient>
+    <style>
+      .star { animation: star 2.6s ease-in-out infinite; }
+      .star2 { animation: star 3.4s ease-in-out 1.1s infinite; }
+      .breathe { animation: breathe 4.8s ease-in-out infinite; transform-origin: 260px 360px; }
+      @keyframes star { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @keyframes breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+      @media (prefers-reduced-motion: reduce) { .star,.star2,.breathe { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#wall)"/>
+  <!-- Tower arched window -->
+  <path d="M108 286 V128 A162 96 0 0 1 432 128 V286 Z" fill="url(#sky)" stroke="#484e82" stroke-width="8"/>
+  <!-- Crescent moon -->
+  <path d="M332 82 A34 34 0 1 0 364 132 A26 26 0 1 1 332 82 Z" fill="#fff2b2"/>
+  <g fill="#fff8d6">
+    <circle class="star" cx="174" cy="112" r="4.5"/>
+    <circle class="star2" cx="238" cy="86" r="3.5"/>
+    <circle class="star" cx="276" cy="150" r="4"/>
+    <circle class="star2" cx="198" cy="196" r="3"/>
+    <circle class="star" cx="374" cy="194" r="3.5"/>
+  </g>
+  <!-- Plush starry cushion -->
+  <ellipse cx="270" cy="396" rx="184" ry="56" fill="#7c82bf" stroke="#3c406e" stroke-width="6"/>
+  <!-- Brisa sleeping peacefully -->
+  <g class="breathe" stroke="#3c406e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="264" cy="364" rx="116" ry="48" fill="#fff8ee"/>
+    <circle cx="222" cy="340" r="38" fill="#fff1e3"/>
+    <path d="M186 332 C198 306, 244 304, 258 328 C244 322, 230 330, 216 322 C202 330, 194 326, 186 332 Z" fill="#c9dcd2"/>
+    <path d="M204 344 Q212 350 220 344" fill="none" stroke="#3c406e" stroke-width="4"/>
+    <path d="M228 344 Q236 350 244 344" fill="none" stroke="#3c406e" stroke-width="4"/>
+    <!-- Golden wisp sleeping curled up beside her -->
+    <circle cx="332" cy="354" r="14" fill="#fff4bd" stroke="#c9933b" stroke-width="3.5"/>
+    <path d="M326 354 Q332 358 338 354" fill="none" stroke="#5e4326" stroke-width="2.5"/>
+  </g>
+</svg>
