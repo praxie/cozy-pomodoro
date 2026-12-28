@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { paletteFromRgb, rgbToHsl } from "../../src/palette.ts";
+import { readThemePack, serializeThemePack, type ThemePack } from "../../src/theme-pack.ts";
+
+test("paletteFromRgb produces valid hex colours for day and night", () => {
+  const hex = /^#[0-9a-f]{6}$/;
+  for (const [r, g, b] of [[240, 160, 100], [90, 150, 110], [128, 128, 128], [20, 40, 200]]) {
+    const p = paletteFromRgb(r, g, b);
+    assert.match(p.tint, hex);
+    assert.match(p.accent, hex);
+    assert.match(p.night.tint, hex);
+    assert.match(p.night.accent, hex);
+    assert.notEqual(p.tint, p.accent);
+    assert.notEqual(p.night.tint, p.night.accent);
+  }
+  const [h] = rgbToHsl(255, 0, 0);
+  assert.equal(Math.round(h), 0);
+});
+
+test("theme pack round-trip serialization and validation", () => {
+  const sample: ThemePack = {
+    app: "cozy-pomodoro-theme",
+    format: 1,
+    id: "pack-lofi",
+    name: "Lo-fi Desk",
+    scenes: [
+      {
+        id: "s1",
+        mode: "focus",
+        name: "Desk",
+        src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+        tint: "#f8eee3",
+        accent: "#8a5a34",
+        night: { tint: "#2c231f", accent: "#e6b98c" },
+      },
+    ],
+  };
+
+  const json = serializeThemePack(sample);
+  const parsed = readThemePack(json);
+  assert.equal(parsed.name, "Lo-fi Desk");
+  assert.equal(parsed.scenes.length, 1);
+  assert.equal(parsed.scenes[0].mode, "focus");
+  assert.equal(parsed.scenes[0].custom, true);
+
+  assert.throws(() => readThemePack("{}"), (e) => e === "other");
+  assert.throws(() => readThemePack(JSON.stringify({ ...sample, format: 99 })), (e) => e === "newer");
+  assert.throws(() => readThemePack(JSON.stringify({ ...sample, scenes: [{ ...sample.scenes[0], src: "javascript:alert(1)" }] })), (e) => e === "other");
+});

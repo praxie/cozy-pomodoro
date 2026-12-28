@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ESNext", "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "skipLibCheck": true, "verbatimModuleSyntax": true, "noEmit": true, "allowImportingTsExtensions": true,
+    "types": ["svelte", "vite/client"]
+  },
+  "include": ["src", "web"], "exclude": ["web/vite.config.ts", "web/tests"]
+}

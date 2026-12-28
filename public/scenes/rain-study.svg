@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#edf4ed"/>
+      <stop offset="100%" stop-color="#d8e7da"/>
+    </linearGradient>
+    <linearGradient id="rainSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cb7c4"/>
+      <stop offset="100%" stop-color="#c9dce0"/>
+    </linearGradient>
+    <style>
+      .rain { animation: fall 1.5s linear infinite; }
+      .rain2 { animation: fall 1.8s linear 0.6s infinite; }
+      .steam { animation: steam 3s ease-in-out infinite; }
+      .breathe { animation: breathe 4.2s ease-in-out infinite; transform-origin: 368px 344px; }
+      @keyframes fall { 0% { transform: translate(0, -18px); opacity: 0; } 20% { opacity: 0.7; } 100% { transform: translate(-18px, 36px); opacity: 0; } }
+      @keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-16px); } }
+      @keyframes breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+      @media (prefers-reduced-motion: reduce) { .rain,.rain2,.steam,.breathe { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#wall)"/>
+  <!-- Rainy window -->
+  <rect x="76" y="34" width="388" height="244" rx="16" fill="url(#rainSky)" stroke="#5b7265" stroke-width="8"/>
+  <!-- Raindrops -->
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round">
+    <g class="rain">
+      <line x1="130" y1="70" x2="118" y2="96"/>
+      <line x1="210" y1="90" x2="198" y2="116"/>
+      <line x1="310" y1="68" x2="298" y2="94"/>
+      <line x1="400" y1="100" x2="388" y2="126"/>
+      <line x1="168" y1="168" x2="156" y2="194"/>
+      <line x1="348" y1="176" x2="336" y2="202"/>
+    </g>
+    <g class="rain2">
+      <line x1="172" y1="62" x2="160" y2="88"/>
+      <line x1="266" y1="112" x2="254" y2="138"/>
+      <line x1="366" y1="78" x2="354" y2="104"/>
+      <line x1="124" y1="156" x2="112" y2="182"/>
+      <line x1="286" y1="184" x2="274" y2="210"/>
+      <line x1="422" y1="152" x2="410" y2="178"/>
+    </g>
+  </g>
+  <line x1="270" y1="34" x2="270" y2="278" stroke="#5b7265" stroke-width="7"/>
+  <line x1="76" y1="158" x2="464" y2="158" stroke="#5b7265" stroke-width="7"/>
+  <!-- Desk -->
+  <rect x="0" y="328" width="540" height="152" fill="#b49171"/>
+  <line x1="0" y1="328" x2="540" y2="328" stroke="#614939" stroke-width="6"/>
+  <!-- Stack of books -->
+  <g transform="translate(52 296)" stroke="#4c5c52" stroke-width="4.5" stroke-linejoin="round">
+    <rect x="0" y="42" width="144" height="28" rx="6" fill="#6f947c"/>
+    <rect x="10" y="18" width="132" height="24" rx="6" fill="#e6cfa8"/>
+    <rect x="20" y="0" width="114" height="20" rx="5" fill="#9fb8a7"/>
+  </g>
+  <!-- Headphones -->
+  <g transform="translate(178 362)" stroke="#4c5c52" stroke-width="5" stroke-linecap="round">
+    <path d="M18 32 C18 -6, 94 -6, 94 32" fill="none" stroke-width="8"/>
+    <rect x="6" y="24" width="22" height="34" rx="10" fill="#e6cfa8"/>
+    <rect x="84" y="24" width="22" height="34" rx="10" fill="#e6cfa8"/>
+  </g>
+  <!-- Steaming tea mug -->
+  <g transform="translate(216 274)">
+    <path class="steam" d="M22 -8 C14 -24, 30 -32, 22 -48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M52 14 C68 14, 68 42, 52 42" fill="none" stroke="#4c5c52" stroke-width="5"/>
+    <rect x="4" y="4" width="48" height="50" rx="10" fill="#f7f4ec" stroke="#4c5c52" stroke-width="4.5"/>
+  </g>
+  <!-- Sleeping calico kitten -->
+  <g class="breathe" stroke="#4c5c52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="378" cy="348" rx="82" ry="44" fill="#fffaf2"/>
+    <path d="M342 308 C368 302, 398 310, 412 328 C392 338, 360 334, 342 308 Z" fill="#e89a5a" stroke="none"/>
+    <ellipse cx="420" cy="348" rx="28" ry="20" fill="#5b615d" stroke="none" opacity="0.8"/>
+    <path d="M312 332 L308 300 L334 316 Z" fill="#e89a5a"/>
+    <path d="M356 324 L366 296 L378 318 Z" fill="#5b615d"/>
+    <circle cx="338" cy="342" r="34" fill="#fffaf2"/>
+    <path d="M322 344 Q329 350 336 344" fill="none" stroke="#4c5c52" stroke-width="4"/>
+    <path d="M344 344 Q351 350 358 344" fill="none" stroke="#4c5c52" stroke-width="4"/>
+    <ellipse cx="316" cy="352" rx="6" ry="3.5" fill="#f29494" stroke="none" opacity="0.6"/>
+  </g>
+</svg>

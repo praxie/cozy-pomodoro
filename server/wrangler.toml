@@ -1,0 +1,16 @@
+# The server that sends the alerts of the iPhone app. Published by .github/workflows/publish-web.yml.
+name = "cozy-pomodoro-alerts"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "ALERTS"
+class_name = "Alerts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Alerts"]
+
+# ORIGIN and CONTACT are given when publishing.

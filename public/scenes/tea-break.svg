@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdeff3"/>
+      <stop offset="100%" stop-color="#f7dce4"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff9e2" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#fff9e2" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .steam { animation: steam 3.2s ease-in-out infinite; }
+      .steam2 { animation: steam 3.2s ease-in-out 1.4s infinite; }
+      .sniff { animation: sniff 3.6s ease-in-out infinite; transform-origin: 170px 280px; }
+      @keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: 0.75; } 100% { opacity: 0; transform: translateY(-20px); } }
+      @keyframes sniff { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @media (prefers-reduced-motion: reduce) { .steam,.steam2,.sniff { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#bg)"/>
+  <!-- Sunbeam -->
+  <polygon points="180,0 540,0 540,360 320,360" fill="url(#sun)"/>
+  <!-- Windowsill -->
+  <rect x="0" y="338" width="540" height="142" fill="#e6be9a"/>
+  <line x1="0" y1="338" x2="540" y2="338" stroke="#7d4f5a" stroke-width="6"/>
+  <!-- Curious cream cat peeking over sill -->
+  <g class="sniff" stroke="#7d4f5a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M108 262 L102 212 L144 238 Z" fill="#f7e3ce"/>
+    <path d="M214 262 L220 212 L178 238 Z" fill="#f7e3ce"/>
+    <ellipse cx="161" cy="284" rx="64" ry="54" fill="#fff2e2"/>
+    <circle cx="140" cy="278" r="5" fill="#7d4f5a"/>
+    <circle cx="184" cy="278" r="5" fill="#7d4f5a"/>
+    <ellipse cx="122" cy="292" rx="9" ry="5" fill="#f294a8" stroke="none" opacity="0.6"/>
+    <ellipse cx="200" cy="292" rx="9" ry="5" fill="#f294a8" stroke="none" opacity="0.6"/>
+    <polygon points="157,288 167,288 162,294" fill="#d96b82" stroke="none"/>
+    <ellipse cx="126" cy="336" rx="20" ry="12" fill="#fffaf5"/>
+    <ellipse cx="196" cy="336" rx="20" ry="12" fill="#fffaf5"/>
+  </g>
+  <!-- Floral teacup -->
+  <g transform="translate(274 264)" stroke="#7d4f5a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="steam" d="M40 -12 C28 -34, 52 -46, 40 -68" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <path class="steam2" d="M68 -6 C56 -28, 80 -40, 68 -62" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <ellipse cx="56" cy="96" rx="66" ry="14" fill="#fffaf7"/>
+    <path d="M102 32 C128 32, 128 70, 98 70" fill="none" stroke="#7d4f5a" stroke-width="7"/>
+    <path d="M10 22 H102 C102 72, 82 94, 56 94 C30 94, 10 72, 10 22 Z" fill="#fff7fa"/>
+    <circle cx="56" cy="56" r="10" fill="#e87a98" stroke="none"/>
+    <circle cx="44" cy="56" r="6" fill="#f4b3c4" stroke="none"/>
+    <circle cx="68" cy="56" r="6" fill="#f4b3c4" stroke="none"/>
+  </g>
+  <!-- Croissant on plate -->
+  <g transform="translate(364 366)" stroke="#7d4f5a" stroke-width="4.5" stroke-linejoin="round">
+    <ellipse cx="64" cy="40" rx="66" ry="18" fill="#fffaf7"/>
+    <path d="M22 36 C28 10, 98 10, 106 36 C92 48, 36 48, 22 36 Z" fill="#e8a75d"/>
+    <path d="M44 18 C48 30, 48 38, 44 44 M84 18 C80 30, 80 38, 84 44" fill="none" stroke="#b57131" stroke-width="3.5"/>
+  </g>
+</svg>

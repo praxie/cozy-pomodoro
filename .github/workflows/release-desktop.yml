@@ -1,0 +1,51 @@
+# Builds the Windows installer (Tauri) and publishes it as a GitHub Release.
+name: Release Windows App
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install and test
+        shell: bash
+        run: |
+          npm ci
+          npm run test:web
+
+      - name: Build Tauri installer
+        run: npm run tauri build
+
+      - name: Upload installer to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          installer=$(ls src-tauri/target/release/bundle/nsis/*-setup.exe | head -n 1)
+          cp "$installer" CozyPomodoroSetup.exe
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" CozyPomodoroSetup.exe --clobber
+          else
+            gh release create "$TAG" CozyPomodoroSetup.exe --title "Cozy Pomodoro $TAG" --generate-notes
+          fi

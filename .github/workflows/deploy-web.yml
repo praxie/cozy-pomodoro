@@ -1,0 +1,68 @@
+# Builds, tests and deploys the Cozy Pomodoro web/mobile app (PWA) to GitHub Pages.
+# Optional: set CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID secrets to also deploy
+# the Cloudflare Worker for locked-screen push notifications.
+name: Deploy Web App (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install and test
+        run: |
+          npm ci
+          npm run test:web
+
+      - name: Deploy optional push alerts Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler.ndjson
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::No Cloudflare secrets set: building PWA without locked-screen push alerts"
+            exit 0
+          fi
+          origin="https://${{ github.repository_owner }}.github.io"
+          npx --yes wrangler@4.177.0 deploy --config server/wrangler.toml --var "ORIGIN:$origin" --var "CONTACT:$origin"
+          server=$(jq -r 'select(.type == "deploy") | .targets[]' "$WRANGLER_OUTPUT_FILE_PATH" | grep -m1 '^https://')
+          echo "VITE_PUSH_URL=$server" >> "$GITHUB_ENV"
+
+      - name: Build web app
+        run: npm run build:web
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

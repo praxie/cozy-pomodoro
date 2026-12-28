@@ -1,0 +1,26 @@
+{
+  "name": "cozy-pomodoro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "svelte-check --tsconfig ./tsconfig.json && vite build",
+    "tauri": "tauri",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build:web": "svelte-check --tsconfig ./tsconfig.json && vite build --config web/vite.config.ts",
+    "test:web": "node --experimental-strip-types --test web/tests/*.test.ts server/*.test.js"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^6.0.0",
+    "@tauri-apps/api": "^2.13.0"
+  }
+}

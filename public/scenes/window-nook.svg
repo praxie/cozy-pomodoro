@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 480" width="540" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3ecfb"/>
+      <stop offset="100%" stop-color="#e3d5f5"/>
+    </linearGradient>
+    <style>
+      .twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+      .twinkle2 { animation: twinkle 2.8s ease-in-out 1.2s infinite; }
+      .stretch { animation: stretch 4.5s ease-in-out infinite; transform-origin: 280px 350px; }
+      @keyframes twinkle { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes stretch { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(1.03); } }
+      @media (prefers-reduced-motion: reduce) { .twinkle,.twinkle2,.stretch { animation: none; } }
+    </style>
+  </defs>
+  <rect width="540" height="480" fill="url(#bg)"/>
+  <!-- Arched window -->
+  <path d="M96 290 V130 A174 110 0 0 1 444 130 V290 Z" fill="#d9e8fb" stroke="#6a528a" stroke-width="8"/>
+  <!-- Fairy lights string -->
+  <path d="M96 144 Q270 198 444 144" fill="none" stroke="#6a528a" stroke-width="3"/>
+  <g>
+    <circle class="twinkle" cx="152" cy="162" r="8" fill="#ffe484"/>
+    <circle class="twinkle2" cx="212" cy="172" r="8" fill="#ffe484"/>
+    <circle class="twinkle" cx="270" cy="176" r="8" fill="#ffe484"/>
+    <circle class="twinkle2" cx="328" cy="172" r="8" fill="#ffe484"/>
+    <circle class="twinkle" cx="388" cy="162" r="8" fill="#ffe484"/>
+  </g>
+  <!-- Window seat cushion -->
+  <rect x="36" y="330" width="468" height="84" rx="28" fill="#c7b2e6" stroke="#6a528a" stroke-width="6"/>
+  <rect x="0" y="408" width="540" height="72" fill="#a890cc"/>
+  <!-- Potted fern -->
+  <g transform="translate(56 266)" stroke="#526b5c" stroke-width="4" stroke-linecap="round">
+    <path d="M14 54 H66 L58 92 H22 Z" fill="#e6a68c" stroke="#6a528a"/>
+    <path d="M40 54 Q18 22 6 24 M40 54 Q30 12 40 2 M40 54 Q62 20 74 26" fill="none" stroke="#5b916f" stroke-width="5"/>
+    <circle cx="14" cy="26" r="8" fill="#7ab58d" stroke="none"/>
+    <circle cx="40" cy="12" r="9" fill="#7ab58d" stroke="none"/>
+    <circle cx="68" cy="28" r="8" fill="#7ab58d" stroke="none"/>
+  </g>
+  <!-- Happy gray cat lounging -->
+  <g class="stretch" stroke="#524169" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="290" cy="340" rx="92" ry="40" fill="#a9a5ba"/>
+    <path d="M214 316 L210 278 L240 296 Z" fill="#a9a5ba"/>
+    <path d="M274 316 L278 278 L248 296 Z" fill="#a9a5ba"/>
+    <circle cx="244" cy="322" r="38" fill="#b7b3c9"/>
+    <path d="M224 322 Q232 329 240 322" fill="none" stroke="#524169" stroke-width="4"/>
+    <path d="M250 322 Q258 329 266 322" fill="none" stroke="#524169" stroke-width="4"/>
+    <ellipse cx="218" cy="332" rx="7" ry="4" fill="#f294a8" stroke="none" opacity="0.6"/>
+    <ellipse cx="270" cy="332" rx="7" ry="4" fill="#f294a8" stroke="none" opacity="0.6"/>
+    <path d="M376 344 C414 344, 424 306, 404 294" fill="none" stroke="#a9a5ba" stroke-width="14"/>
+    <path d="M376 344 C414 344, 424 306, 404 294" fill="none" stroke="#524169" stroke-width="5"/>
+  </g>
+</svg>

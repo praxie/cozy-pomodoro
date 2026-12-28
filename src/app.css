@@ -1,0 +1,24 @@
+/* Registered as colours so the whole palette can change softly at once. */
+@property --tint { syntax: "<color>"; inherits: true; initial-value: #fbeaf0; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #a83a5b; }
+@property --on-accent { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #46325c; }
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #fff; }
+.skin { color: var(--ink); background: var(--tint); transition: --tint 0.6s, --accent 0.6s, --on-accent 0.6s, --ink 0.6s, --paper 0.6s; }
+:root[data-calm] * { transition: none !important; animation: none !important; }
+
+:root {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+}
+* { box-sizing: border-box; }
+/* The windows are transparent: the rounded shape is drawn by the page. */
+html, body, #app { height: 100%; margin: 0; overflow: hidden; user-select: none; background: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+button:focus-visible { outline: 3px solid var(--accent, var(--ink)); outline-offset: 2px; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* On and off, in Settings. */
+.switch { appearance: none; position: relative; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: color-mix(in srgb, var(--ink) 30%, transparent); cursor: pointer; transition: background 0.15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); transition: left 0.15s; }
+.switch:checked { background: var(--accent); }
+.switch:checked::after { left: 21px; }
