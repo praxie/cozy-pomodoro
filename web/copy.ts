@@ -1,9 +1,10 @@
 /** One file with everything, to keep somewhere else or to move to another phone. */
 import type { Note } from "./history";
+import { cleanPack, type ThemePack } from "../src/theme-pack.ts";
 import type { Ended } from "./timer";
 
 export type Profile = { id: number; name: string; focus: number; short: number; long: number; every: number };
-export type Copy = { app: "cozy-pomodoro"; format: 1; notes: Note[]; sessions: Ended[]; profiles: Profile[]; active: number };
+export type Copy = { app: "cozy-pomodoro"; format: 1; notes: Note[]; sessions: Ended[]; profiles: Profile[]; active: number; /** Missing in older copies. */ packs?: ThemePack[] };
 
 const within = (n: unknown, min: number, max: number) => Math.min(max, Math.max(min, Math.round(Number(n)) || min));
 
@@ -25,5 +26,7 @@ export function read(text: string): Copy {
       && [s.started, s.ended, s.planned_secs].every(Number.isFinite))
     && c.profiles.every((p) => Number.isFinite(p?.id));
   if (!good) throw "other";
-  return { ...c, profiles: c.profiles.map(cleaned) };
+  // One bad pack must not keep the notes out.
+  const packs = Array.isArray(c.packs) ? c.packs.flatMap((p) => { try { return [cleanPack(p, true)]; } catch { return []; } }) : undefined;
+  return { ...c, profiles: c.profiles.map(cleaned), packs };
 }

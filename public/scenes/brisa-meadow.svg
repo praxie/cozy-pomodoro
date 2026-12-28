@@ -35,23 +35,23 @@
       <path d="M20 48 Q52 58 84 48" fill="none" stroke="#f5cb69" stroke-width="7"/>
     </g>
     <!-- Cloak -->
-    <path d="M162 364 C168 292, 198 272, 246 272 C294 272, 324 292, 330 364 Z" fill="#fff8ee"/>
+    <path d="M186 218 C180 270, 194 288, 208 292 L284 292 C298 288, 312 270, 306 218 Z" fill="#c9683c"/>
+    <path d="M162 364 C168 292, 198 272, 246 272 C294 272, 324 292, 330 364 Z" fill="#3f8583"/>
     <circle cx="246" cy="296" r="7" fill="#f2c464"/>
     <!-- Hair -->
-    <path d="M186 218 C180 270, 194 288, 208 292 L284 292 C298 288, 312 270, 306 218 Z" fill="#c9dcd2"/>
     <ellipse cx="246" cy="226" rx="46" ry="42" fill="#fff1e3"/>
-    <path d="M200 212 C216 186, 276 186, 292 212 C278 202, 262 214, 246 202 C230 214, 214 202, 200 212 Z" fill="#c9dcd2"/>
+    <path d="M200 212 C216 186, 276 186, 292 212 C278 202, 262 214, 246 202 C230 214, 214 202, 200 212 Z" fill="#c9683c"/>
     <path d="M222 230 Q230 222 238 230" fill="none" stroke="#44587d" stroke-width="4"/>
     <path d="M254 230 Q262 222 270 230" fill="none" stroke="#44587d" stroke-width="4"/>
     <ellipse cx="216" cy="238" rx="7" ry="4" fill="#f29fb0" stroke="none" opacity="0.6"/>
     <ellipse cx="276" cy="238" rx="7" ry="4" fill="#f29fb0" stroke="none" opacity="0.6"/>
-    <!-- Little blue flower tucked in hair -->
-    <circle cx="288" cy="204" r="9" fill="#7aa6f2" stroke-width="3"/>
+    <!-- Little poppy tucked in hair -->
+    <circle cx="288" cy="204" r="9" fill="#f08a5d" stroke-width="3"/>
     <circle cx="288" cy="204" r="3.5" fill="#fff2a6" stroke="none"/>
   </g>
-  <!-- Swaying blue & white wildflowers -->
+  <!-- Swaying poppies -->
   <g class="sway">
-    <g fill="#7aa6f2">
+    <g fill="#f08a5d">
       <circle cx="74" cy="390" r="8"/><circle cx="118" cy="414" r="7"/><circle cx="168" cy="396" r="8"/>
       <circle cx="348" cy="408" r="8"/><circle cx="412" cy="392" r="9"/><circle cx="464" cy="418" r="7"/>
     </g>
@@ -61,7 +61,7 @@
     </g>
   </g>
   <!-- Drifting petals in the breeze -->
-  <g class="petal" fill="#9bc0ff">
+  <g class="petal" fill="#ffc2a6">
     <ellipse cx="140" cy="180" rx="7" ry="4"/>
     <ellipse cx="360" cy="210" rx="6" ry="3.5"/>
   </g>

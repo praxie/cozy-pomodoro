@@ -91,3 +91,10 @@ test("only good copies are accepted", () => {
   for (const bad of [{ app: "x" }, { profiles: [] }, { notes: [{ day: "x", text: "" }] }, { sessions: [{}] }, { notes: null }]) refused(bad, "other");
   assert.throws(() => read("no"), (e) => e === "other");
 });
+
+test("a copy keeps its good packs, and an old copy says nothing about them", () => {
+  const base = { app: "cozy-pomodoro", format: 1, notes: [], sessions: [], profiles: [{ id: 1, name: "A", focus: 25, short: 5, long: 15, every: 4 }], active: 1 };
+  const own = { app: "cozy-pomodoro-theme", format: 1, id: "x", name: "X", scenes: [] };
+  assert.equal(read(JSON.stringify(base)).packs, undefined);
+  assert.deepEqual(read(JSON.stringify({ ...base, packs: [own, { nope: 1 }, null] })).packs?.map((p) => p.id), ["x"]);
+});

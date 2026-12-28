@@ -2,6 +2,8 @@
 import { localToday } from "../src/journal";
 import type { Choice } from "../src/night";
 import type { Snapshot } from "../src/timer.svelte";
+import { dropPack, putPack, readPacks, replacePacks } from "../src/theme-db";
+import type { ThemePack } from "../src/theme-pack";
 import * as alerts from "./alerts";
 import { cleaned, read, type Copy, type Profile } from "./copy";
 import { openDisk } from "./disk";
@@ -108,14 +110,16 @@ async function edit(f: () => void) {
   return settings();
 }
 
-const everything = (): Copy => ({
+const everything = async (): Promise<Copy> => ({
   app: "cozy-pomodoro", format: 1, notes: [...history.notes.values()], sessions: [...history.sessions.values()],
-  profiles: kept.profiles, active: kept.active,
+  profiles: kept.profiles, active: kept.active, packs: await readPacks() as ThemePack[],
 });
 let before: Copy | undefined;
 async function bringBack(copy: Copy) {
-  const own = structuredClone(everything());
+  const own = structuredClone(await everything());
   await history.replace(copy.notes, copy.sessions);
+  // A copy from before there were packs leaves them as they are.
+  if (copy.packs) { await replacePacks(copy.packs); emit("packs"); }
   before = own;
   await edit(() => { kept.profiles = copy.profiles; kept.active = copy.active; });
 }
@@ -137,6 +141,10 @@ export const commands: Record<string, (args: any) => unknown> = {
   }),
   delete_profile: ({ id }) => edit(() => { if (kept.profiles.length > 1) kept.profiles = kept.profiles.filter((p) => p.id !== id); }),
 
+  packs: async () => (await readPacks()).map((p) => JSON.stringify(p)),
+  save_pack: ({ pack }) => putPack(JSON.parse(pack)),
+  delete_pack: ({ id }) => dropPack(id),
+
   prefs: () => ({ ...kept.prefs, taken: [] }),
   set_prefs: async ({ prefs }) => {
     if (prefs.notify && !kept.prefs.notify) await alerts.turnOn();
@@ -154,7 +162,7 @@ export const commands: Record<string, (args: any) => unknown> = {
   save_note: async ({ day, text }) => { await history.saveNote(day, text, Math.floor(Date.now() / 1000)); emit("note-saved", day); },
   open_note: () => emit("open-note"),
 
-  copy: () => JSON.stringify(everything()),
+  copy: async () => JSON.stringify(await everything()),
   read_copy: ({ text }) => read(text),
   restore_copy: ({ copy }) => bringBack(copy),
   can_undo: () => !!before,

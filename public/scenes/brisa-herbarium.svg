@@ -29,11 +29,11 @@
   </g>
   <!-- Brisa writing herbal notes -->
   <g stroke="#3e574a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M180 356 C186 286, 218 264, 270 264 C322 264, 354 286, 360 356 Z" fill="#fff8ee"/>
+    <path d="M210 214 C204 264, 218 282, 232 286 L308 286 C322 282, 336 264, 330 214 Z" fill="#c9683c"/>
+    <path d="M180 356 C186 286, 218 264, 270 264 C322 264, 354 286, 360 356 Z" fill="#3f8583"/>
     <circle cx="270" cy="286" r="7" fill="#f2c464"/>
-    <path d="M210 214 C204 264, 218 282, 232 286 L308 286 C322 282, 336 264, 330 214 Z" fill="#c9dcd2"/>
     <ellipse cx="270" cy="222" rx="46" ry="40" fill="#fff1e3"/>
-    <path d="M224 208 C240 184, 300 184, 316 208 C302 200, 286 210, 270 200 C254 210, 238 200, 224 208 Z" fill="#c9dcd2"/>
+    <path d="M224 208 C240 184, 300 184, 316 208 C302 200, 286 210, 270 200 C254 210, 238 200, 224 208 Z" fill="#c9683c"/>
     <path d="M246 226 Q254 232 262 226" fill="none" stroke="#3e574a" stroke-width="4"/>
     <path d="M278 226 Q286 232 294 226" fill="none" stroke="#3e574a" stroke-width="4"/>
     <ellipse cx="270" cy="186" rx="84" ry="20" fill="#4f6e5d"/>

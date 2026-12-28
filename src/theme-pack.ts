@@ -23,27 +23,41 @@ export type ThemePack = {
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const MODES = new Set<string>(["focus", "short", "long"]);
-const SAFE_SRC = /^(data:image\/(?:gif|webp|png|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+|\.\/scenes\/[A-Za-z0-9._-]+\.(?:svg|webp|png|gif|jpg))$/;
+export const IMAGE_TYPES = ["image/gif", "image/webp", "image/png", "image/jpeg", "image/svg+xml"];
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+export const MAX_SCENES = 30;
+/** All packs together, as text. They also go in every backup, so they cannot grow forever. */
+export const MAX_ALL = 60_000_000;
+/** Names of the packs that come with the app, here and in its sister app. */
+const RESERVED = ["frieren", "cozy-cat", "brisa"];
+const SAFE_SRC = /^data:image\/(?:gif|webp|png|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
 
 const cleanColor = (v: unknown, fallback: string) => (typeof v === "string" && HEX.test(v) ? v.toLowerCase() : fallback);
+const cleanId = (v: unknown, fallback: string) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 48) : fallback);
 
-/** Validates and normalizes an imported JSON theme pack. Throws "newer" or "other". */
-export function readThemePack(text: string): ThemePack {
-  let raw: unknown;
-  try { raw = JSON.parse(text); } catch { throw "other"; }
+/** Never the id of a built-in pack: two packs with one id would break the list. */
+export const freeId = (id: string) => (RESERVED.includes(id) ? `${id}-custom` : id);
+export const packSize = (pack: ThemePack) => pack.scenes.reduce((sum, s) => sum + s.src.length, 0);
+
+/** Checks a pack from a file, a backup or the disk. Throws "newer" or "other". Only our own packs may be empty. */
+export function cleanPack(raw: unknown, mayBeEmpty = false): ThemePack {
   const p = raw as Partial<ThemePack> | null;
   if (!p || p.app !== "cozy-pomodoro-theme") throw "other";
   if (p.format !== 1) throw "newer";
-  if (typeof p.name !== "string" || !p.name.trim() || !Array.isArray(p.scenes) || p.scenes.length === 0) throw "other";
-  if (p.scenes.length > 30) throw "other";
+  if (typeof p.name !== "string" || !p.name.trim() || !Array.isArray(p.scenes)) throw "other";
+  if (p.scenes.length > MAX_SCENES || (!mayBeEmpty && p.scenes.length === 0)) throw "other";
 
-  const scenes: Scene[] = [];
-  for (let i = 0; i < p.scenes.length; i++) {
-    const s = p.scenes[i] as Partial<Scene> | null;
+  const used = new Set<string>();
+  const scenes = p.scenes.map((raw: unknown, i): Scene => {
+    const s = raw as Partial<Scene> | null;
     if (!s || typeof s.mode !== "string" || !MODES.has(s.mode)) throw "other";
-    if (typeof s.src !== "string" || !SAFE_SRC.test(s.src)) throw "other";
-    scenes.push({
-      id: typeof s.id === "string" && s.id.trim() ? s.id.trim().slice(0, 48) : `scene-${i + 1}`,
+    if (typeof s.src !== "string" || s.src.length > MAX_IMAGE_BYTES * 1.4 || !SAFE_SRC.test(s.src)) throw "other";
+    const wanted = cleanId(s.id, `scene-${i + 1}`);
+    let id = wanted;
+    for (let n = 2; used.has(id); n++) id = `${wanted}-${n}`;
+    used.add(id);
+    return {
+      id,
       mode: s.mode as Mode,
       name: typeof s.name === "string" ? s.name.trim().slice(0, 32) : undefined,
       src: s.src,
@@ -54,16 +68,23 @@ export function readThemePack(text: string): ThemePack {
         accent: cleanColor(s.night?.accent, "#e6b98c"),
       },
       custom: true,
-    });
-  }
+    };
+  });
 
   return {
     app: "cozy-pomodoro-theme",
     format: 1,
-    id: typeof p.id === "string" && p.id.trim() && p.id !== "cozy-cat" ? p.id.trim().slice(0, 48) : `pack-${Date.now()}`,
+    id: freeId(cleanId(p.id, `pack-${Date.now()}`)),
     name: p.name.trim().slice(0, 32),
     scenes,
   };
+}
+
+/** Validates and normalizes an imported JSON theme pack. Throws "newer" or "other". */
+export function readThemePack(text: string): ThemePack {
+  let raw: unknown;
+  try { raw = JSON.parse(text); } catch { throw "other"; }
+  return cleanPack(raw);
 }
 
 export function serializeThemePack(pack: ThemePack): string {

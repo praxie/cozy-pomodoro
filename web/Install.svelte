@@ -6,7 +6,7 @@
 
 <!-- In Safari the notes would be kept apart from those of the installed app, so the app only runs installed. -->
 <main class="skin" style={skin(scenes[0], look.night)}>
-  <div class="picture"><div class="layer"><Scene scene={scenes[0]} night={look.night} lively={!look.calm} sharpest={1.5} /></div></div>
+  <div class="picture"><div class="layer"><Scene scene={scenes[0]} night={look.night} still={look.calm} lively={!look.calm} sharpest={1.5} /></div></div>
   <section>
     <h1>Cozy Pomodoro</h1>
     <p>Add it to your Home Screen to use it like any other app.</p>

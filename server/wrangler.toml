@@ -1,4 +1,4 @@
-# The server that sends the alerts of the iPhone app. Published by .github/workflows/publish-web.yml.
+# The server that sends the alerts of the iPhone app. Published by .github/workflows/deploy-web.yml.
 name = "cozy-pomodoro-alerts"
 main = "worker.js"
 compatibility_date = "2026-12-01"

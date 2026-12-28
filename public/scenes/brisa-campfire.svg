@@ -37,9 +37,9 @@
   </g>
   <!-- Brisa curled up asleep wrapped in her cloak -->
   <g class="breathe" stroke="#5e3e26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="192" cy="364" rx="112" ry="52" fill="#fff6e6"/>
+    <ellipse cx="192" cy="364" rx="112" ry="52" fill="#3f8583"/>
     <circle cx="152" cy="336" r="40" fill="#fff1e3"/>
-    <path d="M114 328 C126 300, 174 296, 190 322 C176 318, 160 324, 146 316 C132 324, 122 322, 114 328 Z" fill="#c9dcd2"/>
+    <path d="M114 328 C126 300, 174 296, 190 322 C176 318, 160 324, 146 316 C132 324, 122 322, 114 328 Z" fill="#c9683c"/>
     <path d="M134 342 Q142 348 150 342" fill="none" stroke="#5e3e26" stroke-width="4"/>
     <path d="M158 342 Q166 348 174 342" fill="none" stroke="#5e3e26" stroke-width="4"/>
     <!-- Hat pulled down cozily -->

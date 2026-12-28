@@ -1,4 +1,5 @@
-# Builds the Windows installer (Tauri) and publishes it as a GitHub Release.
+# Tests, builds and signs the Windows installer, and publishes it as a GitHub Release.
+# Installed apps find it there and offer the update. See docs/RELEASING.md.
 name: Release Windows App
 
 on:
@@ -7,18 +8,43 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.0.0)"
+        description: "New release tag, higher than the last one (e.g. v1.0.1)"
         required: true
-        default: "v1.0.0"
+      notes:
+        description: "What is new (shown in the app, may be empty)"
+        required: false
 
 permissions:
   contents: write
 
+# Never two at once: the last one to finish would win.
+concurrency: release
+
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      NOTES: ${{ inputs.notes }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check the tag and the signing key
+        env:
+          UPDATE_PUBKEY: ${{ secrets.UPDATE_PUBKEY }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The tag must look like v1.0.1"; exit 1; }
+          for name in UPDATE_PUBKEY SIGNING_KEY SIGNING_PASSWORD; do
+            [ -n "${!name}" ] || { echo "::error::Missing secret $name. Run tools/setup-signing.ps1 once (docs/RELEASING.md)"; exit 1; }
+          done
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
         with:
@@ -28,24 +54,31 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Install and test
-        shell: bash
         run: |
           npm ci
           npm run test:web
+          npm run build
+          cargo test --release --locked --manifest-path src-tauri/Cargo.toml
 
-      - name: Build Tauri installer
-        run: npm run tauri build
+      - name: Build and sign the installer
+        env:
+          UPDATE_PUBKEY: ${{ secrets.UPDATE_PUBKEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.SIGNING_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          node tools/release.mjs config "$VERSION"
+          npx tauri build --bundles nsis --config release/config.json
+          node tools/release.mjs manifest "$VERSION"
 
-      - name: Upload installer to GitHub Release
-        shell: bash
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          installer=$(ls src-tauri/target/release/bundle/nsis/*-setup.exe | head -n 1)
-          cp "$installer" CozyPomodoroSetup.exe
+          # latest.json goes last: it is what announces the version.
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" CozyPomodoroSetup.exe --clobber
+            gh release upload "$TAG" release/CozyPomodoroSetup.exe --clobber
+            gh release upload "$TAG" release/latest.json --clobber
           else
-            gh release create "$TAG" CozyPomodoroSetup.exe --title "Cozy Pomodoro $TAG" --generate-notes
+            gh release create "$TAG" release/CozyPomodoroSetup.exe release/latest.json \
+              --target "$GITHUB_SHA" --title "Cozy Pomodoro $TAG" --notes "$NOTES" --generate-notes
           fi

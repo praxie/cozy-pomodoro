@@ -41,15 +41,15 @@
   <!-- Brisa (cozy little witch) -->
   <g class="breathe" stroke="#4f3b69" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
     <!-- Cloak & shoulders -->
-    <path d="M174 352 C178 274, 214 252, 270 252 C326 252, 362 274, 366 352 Z" fill="#fff8ee"/>
+    <path d="M204 206 C198 258, 212 278, 228 282 L312 282 C328 278, 342 258, 336 206 Z" fill="#c9683c"/>
+    <path d="M174 352 C178 274, 214 252, 270 252 C326 252, 362 274, 366 352 Z" fill="#3f8583"/>
     <path d="M210 264 Q270 292 330 264" fill="none" stroke="#8a6ab3" stroke-width="4"/>
     <circle cx="270" cy="276" r="8" fill="#f2c464"/>
-    <!-- Hair back (soft sage-silver bob) -->
-    <path d="M204 206 C198 258, 212 278, 228 282 L312 282 C328 278, 342 258, 336 206 Z" fill="#c9dcd2"/>
+    <!-- Hair back (ginger bob) -->
     <!-- Face -->
     <ellipse cx="270" cy="214" rx="50" ry="44" fill="#fff1e3"/>
     <!-- Bangs -->
-    <path d="M220 198 C236 172, 304 172, 320 198 C306 190, 290 202, 274 190 C258 202, 238 190, 220 198 Z" fill="#c9dcd2"/>
+    <path d="M220 198 C236 172, 304 172, 320 198 C306 190, 290 202, 274 190 C258 202, 238 190, 220 198 Z" fill="#c9683c"/>
     <!-- Reading downward eyes -->
     <path d="M244 220 Q252 226 260 220" fill="none" stroke="#4f3b69" stroke-width="4"/>
     <path d="M280 220 Q288 226 296 220" fill="none" stroke="#4f3b69" stroke-width="4"/>

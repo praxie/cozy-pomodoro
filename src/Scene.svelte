@@ -1,12 +1,14 @@
 <script lang="ts">
+  import Still from "./Still.svelte";
   import type { Scene } from "./scenes";
 
-  let { scene, lively, night = false, crop = false }:
-    { scene: Scene; lively: boolean; night?: boolean; crop?: boolean; sharpest?: number } = $props();
+  let { scene, lively, still = false, night = false, crop = false }:
+    { scene: Scene; lively: boolean; /** Pictures that move by themselves stay still. */ still?: boolean; night?: boolean; crop?: boolean; sharpest?: number } = $props();
 </script>
 
 <div class={["frame", { night, crop, calm: !lively }]}>
-  <img src={scene.src} alt={scene.name ?? ""} draggable="false" />
+  {#if still}<Still src={scene.src} alt={scene.name ?? ""} />
+  {:else}<img src={scene.src} alt={scene.name ?? ""} draggable="false" />{/if}
   {#if night}<div class="lamp" aria-hidden="true"></div>{/if}
 </div>
 

@@ -16,11 +16,11 @@
   <rect width="540" height="480" fill="url(#bg)"/>
   <!-- Brisa enjoying warm berry tea -->
   <g class="bob" stroke="#6e3d52" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M124 352 C130 278, 162 256, 212 256 C262 256, 294 278, 300 352 Z" fill="#fff8ee"/>
+    <path d="M150 206 C144 256, 158 274, 174 278 L250 278 C266 274, 280 256, 274 206 Z" fill="#c9683c"/>
+    <path d="M124 352 C130 278, 162 256, 212 256 C262 256, 294 278, 300 352 Z" fill="#3f8583"/>
     <circle cx="212" cy="280" r="7" fill="#f2c464"/>
-    <path d="M150 206 C144 256, 158 274, 174 278 L250 278 C266 274, 280 256, 274 206 Z" fill="#c9dcd2"/>
     <ellipse cx="212" cy="214" rx="48" ry="42" fill="#fff1e3"/>
-    <path d="M164 198 C182 174, 242 174, 260 198 C246 190, 228 200, 212 190 C196 200, 178 190, 164 198 Z" fill="#c9dcd2"/>
+    <path d="M164 198 C182 174, 242 174, 260 198 C246 190, 228 200, 212 190 C196 200, 178 190, 164 198 Z" fill="#c9683c"/>
     <!-- Happy smiling closed eyes -->
     <path d="M186 218 Q194 210 202 218" fill="none" stroke="#6e3d52" stroke-width="4"/>
     <path d="M222 218 Q230 210 238 218" fill="none" stroke="#6e3d52" stroke-width="4"/>

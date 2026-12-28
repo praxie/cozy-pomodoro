@@ -73,7 +73,7 @@
     <div class="picture" data-scene={scene.id}>
       {#key `${scene.id} ${look.night}`}
         <div class="layer" transition:fade={soft(600)}>
-          <Scene {scene} night={look.night} lively={timer.status === "running" && !look.calm} sharpest={1.5} />
+          <Scene {scene} night={look.night} still={look.calm} lively={timer.status === "running" && !look.calm} sharpest={1.5} />
         </div>
       {/key}
       <nav>

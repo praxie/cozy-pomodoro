@@ -5,6 +5,7 @@
     createEmptyTheme, deleteCustomTheme, exportThemePackJson, fileToScene,
     importThemePack, saveCustomTheme, selectTheme, themes, type Scene, type ThemePack,
   } from "./themes.svelte";
+  import { MAX_SCENES } from "./theme-pack";
   import type { Mode } from "./timer.svelte";
 
   const choices: [Choice, string][] = [["auto", "Auto"], ["day", "Day"], ["night", "Night"]];
@@ -13,44 +14,47 @@
 
   let error = $state("");
   let notice = $state("");
+  /** Pack waiting for a second click before it is deleted. */
+  let deleting = $state("");
   let editingId = $state<string | null>(null);
   const editing = $derived(themes.packs.find((p) => p.id === editingId && !p.builtIn) ?? null);
 
   const save = (change: Parameters<typeof setLook>[0]) =>
     setLook(change).then(() => (error = ""), (e) => { error = "Couldn't save that. Please try again."; console.error(e); });
 
-  async function addPack() {
-    error = ""; notice = "";
-    const pack = await createEmptyTheme(`Custom ${themes.packs.length}`);
-    editingId = pack.id;
+  const reasons: Record<string, string> = {
+    image: "That file isn't an image this app can use. Try a GIF, PNG, JPG, WebP or SVG.",
+    big: "Image is larger than 8 MB.",
+    full: "Your packs are full. Remove some images first.",
+    many: `A pack can have up to ${MAX_SCENES} images.`,
+  };
+  /** Runs a change and says so when it fails. */
+  async function run(f: () => Promise<unknown>, done = "") {
+    error = ""; notice = ""; deleting = "";
+    try { await f(); notice = done; }
+    catch (e) { console.error("pack", e); error = reasons[String(e)] ?? "Couldn't save that. Please try again."; }
   }
+  /** The pack as it is now: another change may have ended in the meantime. */
+  const now = (pack: ThemePack): ThemePack => themes.packs.find((p) => p.id === pack.id && !p.builtIn) ?? pack;
 
-  async function renamePack(pack: ThemePack, name: string) {
-    await saveCustomTheme({ ...pack, name });
-  }
+  const addPack = () => run(async () => { editingId = (await createEmptyTheme(`Custom ${themes.packs.length}`)).id; });
+  const renamePack = (pack: ThemePack, name: string) => run(() => saveCustomTheme({ ...now(pack), name }));
 
-  async function addImage(pack: ThemePack, mode: Mode, input: HTMLInputElement) {
+  function addImage(pack: ThemePack, mode: Mode, input: HTMLInputElement) {
     const file = input.files?.[0];
     input.value = "";
     if (!file) return;
-    error = ""; notice = "";
-    try {
+    return run(async () => {
+      if (now(pack).scenes.length >= MAX_SCENES) throw "many";
       const scene = await fileToScene(file, mode);
-      await saveCustomTheme({ ...pack, scenes: [...pack.scenes, scene] });
-      notice = "Added scene & matched colours.";
-    } catch (e) {
-      error = e instanceof Error ? e.message : "Couldn't load that image.";
-    }
+      await saveCustomTheme({ ...now(pack), scenes: [...now(pack).scenes, scene] });
+    }, "Added scene & matched colours.");
   }
 
-  async function updateScene(pack: ThemePack, sceneId: string, patch: Partial<Scene>) {
-    const scenes = pack.scenes.map((s) => (s.id === sceneId ? { ...s, ...patch } : s));
-    await saveCustomTheme({ ...pack, scenes });
-  }
-
-  async function removeScene(pack: ThemePack, sceneId: string) {
-    await saveCustomTheme({ ...pack, scenes: pack.scenes.filter((s) => s.id !== sceneId) });
-  }
+  const updateScene = (pack: ThemePack, sceneId: string, patch: Partial<Scene>) =>
+    run(() => saveCustomTheme({ ...now(pack), scenes: now(pack).scenes.map((s) => (s.id === sceneId ? { ...s, ...patch } : s)) }));
+  const removeScene = (pack: ThemePack, sceneId: string) =>
+    run(() => saveCustomTheme({ ...now(pack), scenes: now(pack).scenes.filter((s) => s.id !== sceneId) }));
 
   async function exportPack(pack: ThemePack) {
     error = ""; notice = "";
@@ -86,14 +90,12 @@
       editingId = null;
       notice = `Imported "${pack.name}".`;
     } catch (e) {
-      error = e === "newer" ? "That theme pack is from a newer version." : "That file isn't a valid theme pack.";
+      error = e === "newer" ? "That theme pack is from a newer version."
+        : e === "full" ? reasons.full : "That file isn't a valid theme pack.";
     }
   }
 
-  async function removePack(id: string) {
-    if (editingId === id) editingId = null;
-    await deleteCustomTheme(id);
-  }
+  const removePack = (id: string) => run(() => deleteCustomTheme(id));
 </script>
 
 {#if editing}
@@ -149,9 +151,14 @@
           </button>
           {#if !p.builtIn}
             <div class="acts">
-              <button class="mini" onclick={() => { selectTheme(p.id); editingId = p.id; }}>Edit</button>
-              <button class="mini" onclick={() => exportPack(p)}>Export</button>
-              <button class="mini warn" onclick={() => removePack(p.id)}>Delete</button>
+              {#if deleting === p.id}
+                <button class="mini" onclick={() => (deleting = "")}>Keep it</button>
+                <button class="mini warn" onclick={() => removePack(p.id)}>Delete for good</button>
+              {:else}
+                <button class="mini" onclick={() => { selectTheme(p.id); editingId = p.id; }}>Edit</button>
+                <button class="mini" onclick={() => exportPack(p)}>Export</button>
+                <button class="mini warn" onclick={() => (deleting = p.id)}>Delete</button>
+              {/if}
             </div>
           {/if}
         </div>

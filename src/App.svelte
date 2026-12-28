@@ -94,7 +94,7 @@
   <div class="picture" inert={covered} data-scene={scene.id}>
     {#key `${scene.id} ${look.night}`}
       <div class="layer" transition:fade={soft(600)}>
-        <Scene {scene} night={look.night} lively={timer.status === "running" && !look.calm} />
+        <Scene {scene} night={look.night} still={look.calm} lively={timer.status === "running" && !look.calm} />
       </div>
     {/key}
     <div class="grab" data-tauri-drag-region></div>

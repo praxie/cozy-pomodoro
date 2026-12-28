@@ -33,13 +33,14 @@
 1. Download [**CozyPomodoroSetup.exe**](https://github.com/praxie/cozy-pomodoro/releases/latest/download/CozyPomodoroSetup.exe) from the [latest release](https://github.com/praxie/cozy-pomodoro/releases/latest).
 2. Run the installer (no administrator permissions needed).
    - If Windows shows *"Windows protected your PC"*, click **More info** → **Run anyway** (normal for small indie apps without a paid signing certificate).
+3. From then on the app tells you when there is a new version and installs it if you say yes. Version 1.0.0 can't do this yet: if you have it, download the installer again.
 
 ### iPhone & Android (Offline PWA)
 Open [**https://praxie.github.io/cozy-pomodoro/**](https://praxie.github.io/cozy-pomodoro/):
 - **iPhone (Safari):** tap **Share** → **Add to Home Screen** → **Add**, then open it from the new icon.
 - **Android (Chrome):** tap **`⋮`** → **Install app** (or **Add to Home screen**).
 
-Works completely offline once opened once.
+Works completely offline once opened once. With the phone locked, the web app can't alert you when time is up: phones pause it. It catches up as soon as you come back. (Developers can enable locked-screen alerts in their own copy with a Cloudflare Worker, see `.github/workflows/deploy-web.yml`.)
 
 ---
 
@@ -51,13 +52,14 @@ Make the timer yours in **Settings → Look → Scene pack**:
 - **Add your own GIFs & images:** create a new pack and upload any **GIF, WebP, PNG, JPG, or SVG** for *Study*, *Short break*, and *Long break*.
 - **Automatic colour matching:** Day and Night palettes are extracted automatically from each image, and you can fine-tune every colour live.
 - **Shareable packs:** export your theme as a `.cozytheme.json` file and import packs from friends on both Windows and mobile.
+- **Included in your backups:** your packs travel with your notes and history. Images can be up to 8 MB each.
 
 ---
 
 ## Features
 
 - **Study, short break & long break cycles** with gentle overtime waiting (nothing starts until you're ready)
-- **Day & Night mode** (automatic at 7 PM / 7 AM, or manual) + **Calm pictures** mode
+- **Day & Night mode** (automatic at 7 PM / 7 AM, or manual) + **Calm pictures** mode, which also freezes your own GIFs
 - **Journal & daily notes** with calendar view, streaks, and manual backup/restore
 - **Windows desktop extras:** floating mini window, sticky note, system tray, and global shortcuts
 - **Private by design:** all notes, history, and custom themes stay locally on your device
@@ -82,6 +84,8 @@ npm run build:web
 npm run tauri dev
 ```
 
+To publish a new Windows version, see [docs/RELEASING.md](docs/RELEASING.md).
+
 ## License
 
-MIT
+[MIT](LICENSE), including the drawings in `public/scenes`. The [Fredoka](https://github.com/hafontia/Fredoka-One) font has its own license, the SIL Open Font License 1.1.

@@ -3,6 +3,7 @@
 mod data;
 mod desktop;
 mod journal;
+mod packs;
 mod sound;
 mod store;
 mod timer;
@@ -181,6 +182,7 @@ fn main() {
             desktop::play_chime, desktop::quit, desktop::native_menu,
             journal::journal_month, journal::journal_day, journal::save_note, journal::journal_stats,
             data::data_view, data::choose_copy_folder, data::copy_now, data::stop_copies, data::pick_copy, data::restore_copy, data::undo_restore,
+            packs::packs, packs::save_pack, packs::delete_pack,
             update::update_found, update::install_update
         ])
         .setup(|app| {
